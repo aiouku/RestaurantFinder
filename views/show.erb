@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= @restaurant.name %> の詳細</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="restaurant-detail-card">
+    <div class="restaurant-header">
+      <h1><%= @restaurant.name %></h1>
+      <form action="/favorites" method="post" class="favorite-form">
+        <input type="hidden" name="name" value="<%= @restaurant.name %>">
+        <input type="hidden" name="location" value="<%= @restaurant.location %>">
+        <input type="hidden" name="genre" value="<%= @restaurant.genre %>">
+        <input type="hidden" name="description" value="<%= @restaurant.description %>">
+        <button class="favorite-button" type="submit">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </form>
+    </div>
+
+    <p><strong>場所:</strong> <%= @restaurant.location %></p>
+    <p><strong>ジャンル:</strong> <%= @restaurant.genre %></p>
+    <p><strong>説明:</strong> <%= @restaurant.description %></p>
+
+    <h2>このレストランをいいねした人たち:</h2>
+    <% if @likepeople.any? %>
+      <ul class="like-list">
+        <% @likepeople.each do |user| %>
+          <li><%= user.name %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>まだいいねした人はいません。</p>
+    <% end %>
+
+    <div class="button-group">
+      <a href='/restaurant/<%= @restaurant.id %>/edit' class="center-button">投稿を編集する</a>
+      <a href='/' class="center-button"> 戻る</a>
+    </div>
+  </div>
+</body>
+</html>

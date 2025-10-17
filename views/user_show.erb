@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= @user.name %> さんのプロフィール</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <main>
+    <section>
+      <h2 class="favorite-title"><%= @user.name %> さんのお気に入りレストラン一覧</h2>
+      <% if @restaurants.any? %>
+        <div class="restaurant-list">
+          <% @restaurants.each do |restaurant| %>
+            <button class="restaurant-card" onclick="location.href='/restaurant/<%= restaurant.id %>'">
+              <strong><%= restaurant.name %></strong><br>
+              場所: <%= restaurant.location %><br>
+              ジャンル: <%= restaurant.genre %><br>
+              説明: <%= restaurant.description %>
+            </button>
+          <% end %>
+        </div>
+      <% else %>
+        <p>お気に入りに登録したレストランはまだありません。</p>
+      <% end %>
+    </section>
+  </main>
+
+</body>
+</html>

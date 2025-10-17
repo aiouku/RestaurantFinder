@@ -1,0 +1,282 @@
+/* style.css */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: url('/images/bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+  
+}
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* 背景に干渉しない */
+  z-index: 0;           /* コンテンツの後ろに置く */
+}
+
+body.logged-out .overlay {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+body.logged-in .overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* ヘッダーやコンテンツは overlay より前面に表示 */
+header.site-header,
+main.site-content {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #333;
+  color: white;
+  padding: 10px 20px;
+}
+
+.logo a {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.header-nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.header-nav a, .header-nav button {
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.header-nav button:hover,
+.header-nav a:hover {
+  text-decoration: underline;
+}
+
+.site-content {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+
+.loginbox {
+  position: absolute;
+  margin-top: 400px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 5vw; /* パディングも画面幅に応じて */
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  width: 90%;        /* 画面幅の90%以内 */
+  max-width: 450px;  /* 最大幅を設定して大きすぎないように */
+  text-align: center;
+  box-sizing: border-box;
+  
+}
+
+.loginbox input[type="text"],
+.loginbox input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.loginbox input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.loginbox input[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* 必要に応じてレスポンシブ微調整 */
+@media (max-width: 400px) {
+  .loginbox {
+    padding: 4vw;
+  }
+  .loginbox input[type="text"],
+  .loginbox input[type="password"],
+  .loginbox input[type="submit"] {
+    font-size: 0.9rem;
+  }
+}
+.restaurant-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 10px;
+
+  justify-content: center;  /* 横方向に中央寄せ */
+  margin: 0 auto;           /* コンテナ自体を中央に */
+  max-width: 800px;        /* 横幅制限で見やすく */
+}
+
+
+.restaurant-card {
+  display: block;
+  width: 300px;
+  height: 160px;
+  padding: 1rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #d2d4d3;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+.center-button-wrapper {
+  display: flex;
+  justify-content: center;  /* 横方向中央 */
+  align-items: center;      /* 縦方向中央 */
+  height: 10vh;            /* 画面全体の高さ */
+}
+.content{
+  background-color: #d2d4d3; 
+}
+.center-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  color: #fff;
+  background-color: #313332 ; /* お好みの色 */
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.des{
+  color: #acb0ad;
+}
+.center-button:hover {
+  background-color: #5a5c5b;
+}
+.search-form-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* selectの見た目を改善 */
+.select-box {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 200px;
+  font-size: 1rem;
+}
+/* labelのスタイル */
+.search-form label {
+  color: white;       /* 文字色を白に */
+  font-size: 1.1rem;  /* 少し大きめに */
+  font-weight: bold;   /* 太字にして目立たせる */
+  margin-bottom: 0.3rem;
+  display: block;     /* selectの上に表示 */
+}
+.search-title {
+  color: white;
+}
+.favorite-button i {
+  font-size: 1.5rem;
+  
+  color: red;
+}
+.favorite-button:hover i {
+  transform: scale(1.2);
+}
+.restaurant-detail-card {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: #d2d4d3;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  position: relative;
+}
+.restaurant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.like-list {
+  list-style: none;
+  padding-left: 0;
+}
+.button-group {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.favorite-title {
+  color: white;
+  text-align: center;
+  font-size: 1.5em; /* 大きさも調整可能 */
+  margin-bottom: 1rem;
+}
+.login-title {
+  color: #000;  /* 黒文字 */
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.signup-link {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.signup-link a {
+  color: #007BFF;
+  text-decoration: none;
+}
+.signup-link a:hover {
+  text-decoration: underline;
+}
+.restaurant-title {
+  color: #fff;        /* 白文字 */
+  text-align: center; /* 中央揃え */
+  margin: 1rem 0;     /* 上下に余白を追加 */
+}

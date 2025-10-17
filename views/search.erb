@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>レストラン検索</title>
+</head>
+<body>
+  <div class="search-form-wrapper">
+    <form action="/search" method="post" class="search-form">
+      <label for="location_id">場所:</label>
+      <select name="location_id" id="location_id" class="select-box" onchange="toggleCustom('location')">
+        <% LOCATIONS.each do |loc| %>
+          <option value="<%= loc[:id] %>"><%= loc[:name] %></option>
+        <% end %>
+        <option value="other">その他</option>
+      </select>
+      <input type="text" name="custom_location" id="custom_location" placeholder="場所を入力" style="display:none;">
+  
+      <label for="genre_id">ジャンル:</label>
+      <select name="genre_id" id="genre_id" class="select-box" onchange="toggleCustom('genre')">
+        <% GENRES.each do |g| %>
+          <option value="<%= g[:id] %>"><%= g[:name] %></option>
+        <% end %>
+        <option value="other">その他</option>
+      </select>
+      <input type="text" name="custom_genre" id="custom_genre" placeholder="ジャンルを入力" style="display:none;">
+  
+      <button type="submit" class="center-button">検索</button>
+      <a href='/' class="center-button">戻る</a>
+    </form>
+  </div>
+
+<script>
+  function toggleCustom(type) {
+    if(type === 'location') {
+      const select = document.getElementById('location_id');
+      document.getElementById('custom_location').style.display = (select.value === 'other') ? 'block' : 'none';
+    } else if(type === 'genre') {
+      const select = document.getElementById('genre_id');
+      document.getElementById('custom_genre').style.display = (select.value === 'other') ? 'block' : 'none';
+    }
+  }
+</script>
+
+
+  <% if @restaurants && @restaurants.any? %>
+    <h2><span class="search-title">検索結果</span></h2>
+    <div class="restaurant-list">
+      <% @restaurants.each_with_index do |res, i| %>
+        <div class="restaurant-card">
+          <strong><%= res["name"] %></strong><br>
+          ジャンル: <%= res["genre"] %><br>
+          説明: <%= res["description"] %>
+          <form action="/favorites" method="post" style="display:inline;">
+            <input type="hidden" name="name" value="<%= res["name"] %>">
+            <input type="hidden" name="location" value="<%= res["location"] %>">
+            <input type="hidden" name="genre" value="<%= res["genre"] %>">
+            <input type="hidden" name="description" value="<%= res["description"] %>">
+            <button class="favorite-button" type="submit">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <!--<button class="favorite" type="submit">+</button>-->
+          </form>
+        </div>
+      <% end %>
+    </div>
+  <% elsif @question %>
+    <p>検索結果は見つかりませんでした。</p>
+  <% end %>
+</body>
+</html>

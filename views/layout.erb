@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  
+  <meta charset="UTF-8">
+  <title>レストラン紹介サイト</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="<%= session[:user_id] ? 'logged-in' : 'logged-out' %>">
+  <div class="overlay"></div>
+  
+  <header class="site-header">
+    <div class="logo">
+      <a href="/">🍴 MyRestaurant</a>
+    </div>
+    
+    <nav class="header-nav">
+      <a href='/des'>このサイトについて</a>
+      <% if session[:user_id] %>
+      　<a href='/user/<%= @user.id%>'>
+          <span class="user-info">
+            ようこそ、<%= @user&.name %> さん
+          </span>
+        </a>
+        <form action="/signout" method="post" style="display:inline;">
+          <button type="submit">サインアウト</button>
+        </form>
+      <% else %>
+        <a href="/signin">サインイン</a>
+        <a href="/signup">新規登録</a>
+      <% end %>
+    </nav>
+  </header>
+
+  <main class="site-content">
+    <%= yield %>
+  </main>
+</body>
+</html>

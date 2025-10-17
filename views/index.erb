@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>タイトル</title>
+</head>
+<body>
+
+  <div class="center-button-wrapper">
+    <a href='/search' class="center-button">検索はこちらから</a>
+  </div>
+  <h1 class="restaurant-title">みんなのレストラン一覧</h1>
+  <div class="restaurant-list">
+    <% @restaurants.each do |res| %>
+      <button class="restaurant-card" onclick="location.href='/restaurant/<%= res.id %>'">
+        <strong><%= res.name %></strong> - <%= res.genre %><br>
+        <%= res.description %>
+      </button>
+    <% end %>
+  </div>
+</body>
+</html>
